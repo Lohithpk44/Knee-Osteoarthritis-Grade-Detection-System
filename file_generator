@@ -1,0 +1,20 @@
+import os
+
+def create_empty_label_files(image_dir, label_dir):
+    os.makedirs(label_dir, exist_ok=True)
+    images = [f for f in os.listdir(image_dir) if f.endswith('.png')]
+
+    created = 0
+    for img_file in images:
+        label_file = os.path.splitext(img_file)[0] + '.txt'
+        label_path = os.path.join(label_dir, label_file)
+        if not os.path.exists(label_path):
+            with open(label_path, 'w') as f:
+                pass  # Creates an empty file
+            created += 1
+
+    print(f"✅ Created {created} empty .txt files in '{label_dir}'.")
+
+# Example usage:
+create_empty_label_files("data/images/train", "data/labels/train")
+create_empty_label_files("data/images/val", "data/labels/val")

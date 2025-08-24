@@ -1,0 +1,5 @@
+train: D:/Major project/Project/project/data/train
+val: D:/Major project/Project/project/data/val
+
+nc: 3
+names: ['0', '1', '2']
